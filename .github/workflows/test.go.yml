@@ -5,7 +5,7 @@ on:
   pull_request:
   workflow_dispatch:
 env:
-  OSV_VERSION: 'v2.2.2'
+  OSV_VERSION: 'v2.3.5'
 jobs:
   test-x86:
     name: Go Test

@@ -3,7 +3,7 @@ version: 2
 project_name: wraith
 
 env:
-  - OSV_VERSION=v2.3.2
+  - OSV_VERSION=v2.3.5
 
 before:
   hooks:
