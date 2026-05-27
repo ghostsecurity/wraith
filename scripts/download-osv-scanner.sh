@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-OSV_VERSION="${OSV_VERSION:-v2.3.5}"
+OSV_VERSION="${OSV_VERSION:-v2.3.8}"
 BUILD_DIR="build/osv-scanner"
 
 echo "Downloading osv-scanner ${OSV_VERSION}..."
