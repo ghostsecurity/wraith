@@ -13,5 +13,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+      - name: Check gofmt formatting
+        run: make fmt-check
       - name: Run Go golangci-lint
         run: make lint

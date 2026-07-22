@@ -22,6 +22,9 @@
 !LICENSE
 !NOTICE
 !Makefile
+!CLAUDE.md
+!AGENTS.md
+!.claude/settings.json
 
 # ...even if they are in subdirectories
 !*/
