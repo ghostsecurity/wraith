@@ -32,13 +32,28 @@ test: ## Run unit tests only (fast, no OSV-Scanner required)
 
 .PHONY: test-integration
 test-integration: ## Run integration tests (requires OSV-Scanner)
-	@which osv-scanner || (echo "❌ osv-scanner not found in PATH." && exit 1)
+	@which osv-scanner || (echo "osv-scanner not found in PATH." && exit 1)
 	go test -v ./pkg/... -run "Integration"
 
 .PHONY: test-demo
 test-demo: ## Run live demo with real lockfiles
-	@which osv-scanner || (echo "❌ osv-scanner not found in PATH." && exit 1)
+	@which osv-scanner || (echo "osv-scanner not found in PATH." && exit 1)
 	go test -v ./pkg/... -run "QuickScan"
+
+.PHONY: fmt
+fmt: ## Format all Go files with gofmt
+	gofmt -w .
+
+.PHONY: fmt-check
+fmt-check: ## Fail if any Go file is not gofmt-formatted
+	@unformatted=$$(gofmt -l .); \
+	if [ -n "$$unformatted" ]; then \
+		echo "Not gofmt-formatted:"; \
+		echo "$$unformatted"; \
+		echo "Run 'make fmt' to fix."; \
+		exit 1; \
+	fi
+	@echo "All Go files are gofmt-formatted"
 
 .PHONY: lint
 lint: ## Run linter
